@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Results</title></head>
+<body>
+  <h2>Detection Results</h2>
+  <table border="1">
+    <tr>
+      <th>Filename</th>
+      <th>Label</th>
+      <th>Confidence</th>
+      <th>Timestamp</th>
+      <th>Thumbnail</th>
+    </tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row[0] }}</td>
+      <td>{{ row[1] }}</td>
+      <td>{{ row[2] }}</td>
+      <td>{{ row[3] }}</td>
+      <td><img src="data:image/jpeg;base64,{{ row[4] }}" height="80"></td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
