@@ -1,80 +1,234 @@
-# Shahul Hameed C SITER Academy Norway Internship  
-## Microsoft Azure Cloud Developer – Plant Leaf Disease Detection System  
+# Cloud-Deployed Plant Disease Detection with YOLOv5 and Microsoft Azure
 
-### Institutional Support  
-**Department of CSE – Cyber Security**  
-**School of Computing (SoC)**  
-**Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology**  
-**Chennai, Tamil Nadu, India**
+**A web-based AI system for plant-leaf disease detection using YOLOv5, Flask, Docker, and Microsoft Azure cloud services.**
 
----
+This repository demonstrates an end-to-end **computer vision + cloud deployment** workflow: image acquisition, deep-learning inference, bounding-box visualization, result logging, containerization, and Azure deployment.
 
-## Project Overview
+## Research / Engineering Focus
 
-This project is part of the **SITER Academy Norway Internship** and demonstrates a **cloud-deployed AI application** for detecting plant leaf diseases using **Microsoft Azure services** such as Azure Container Registry (ACR), Azure Container Apps, Azure Functions, and Azure Web Apps.
+The project demonstrates how a custom-trained object-detection model can be integrated into a deployable web application rather than remaining only as a notebook-based experiment.
 
-The AI model classifies uploaded plant leaf images and visually highlights diseased regions using bounding boxes. The detection results are appended to a `.csv` file along with bounding box thumbnails, which are then rendered into a browser-friendly HTML results page.
+### Core pipeline
 
----
+```text
+Plant Leaf Image
+       │
+       ▼
+Web Upload / Camera Input
+       │
+       ▼
+yolov5 Inference
+       │
+       ▼
+Disease Detection + Bounding Boxes
+       │
+       ├── Confidence
+       ├── Class
+       └── Bounding-box Thumbnail
+       │
+       ▼
+CSV Result Logging
+       │
+       ▼
+HTML Results Dashboard
+       │
+       ▼
+Docker Container
+       │
+       ▼
+Microsoft Azure
+```
 
-## Features
+## Supported Disease Classes
 
-- Upload plant leaf images via browser or camera.
-- Run predictions using a YOLOv5-based custom-trained AI model.
-- Detect plant disease with bounding boxes.
-- Generate and display thumbnails for each detected disease.
-- Save all results (filename, class, confidence, time, thumbnail) to a CSV log.
-- View real-time results in a web-based dashboard (HTML).
-- Fully Dockerized and deployable on Microsoft Azure.
+The current model supports **38 plant-health/disease classes**, including examples such as:
 
----
+- Tomato — Late blight
+- Tomato — Early blight
+- Tomato — Septoria leaf spot
+- Tomato — Bacterial spot
+- Tomato — Yellow Leaf Curl Virus
+- Potato — Early/Late blight
+- Apple — Apple scab / Black rot / Cedar apple rust
+- Grape — Black rot / Esca / Leaf blight
+- Corn — Northern Leaf Blight / Common Rust / Cercospora leaf spot
+- Strawberry — Leaf scorch
+- Peach — Bacterial spot
+- Pepper — Bacterial spot
+- Multiple healthy-plant classes
 
-## Supported Plant Disease Classes
+The exact class list is maintained in the model/dataset configuration used by the project.
 
-The model supports detection and classification for **38 different plant disease conditions**:
-['Tomato___Late_blight', 'Tomato___healthy', 'Grape___healthy', 'Orange___Haunglongbing_(Citrus_greening)', 'Soybean___healthy', 'Squash___Powdery_mildew', 'Potato___healthy', 'Corn_(maize)__Northern_Leaf_Blight', 'Tomato___Early_blight', 'Tomato___Septoria_leaf_spot', 'Corn(maize)__Cercospora_leaf_spot Gray_leaf_spot', 'Strawberry___Leaf_scorch', 'Peach___healthy', 'Apple___Apple_scab', 'Tomato___Tomato_Yellow_Leaf_Curl_Virus', 'Tomato___Bacterial_spot', 'Apple___Black_rot', 'Blueberry___healthy', 'Cherry(including_sour)__Powdery_mildew', 'Peach___Bacterial_spot', 'Apple___Cedar_apple_rust', 'Tomato___Target_Spot', 'Pepper,bell___healthy', 'Grape___Leaf_blight(Isariopsis_Leaf_Spot)', 'Potato___Late_blight', 'Tomato___Tomato_mosaic_virus', 'Strawberry___healthy', 'Apple___healthy', 'Grape___Black_rot', 'Potato___Early_blight', 'Cherry(including_sour)__healthy', 'Corn(maize)_Common_rust', 'Grape___Esca(Black_Measles)', 'Raspberry___healthy', 'Tomato___Leaf_Mold', 'Tomato___Spider_mites Two-spotted_spider_mite', 'Pepper,bell___Bacterial_spot', 'Corn(maize)___healthy']
+## Technology Stack
 
->  **Total classes supported**: 38
+### AI / Computer Vision
 
----
+- **YOLOv5** — object detection
+- **OpenCV** — image processing
+- **PyTorch** — model inference
 
-## Project Structure plant-leaf-disease-detector/ ├── app.py       
-# Flask-based Web App ├── requirements.txt   
-# Python dependencies ├── Dockerfile        
-# Docker container definition ├── results.csv     
-# Appended results (auto-generated) ├── model/ │   └── leaf_model.pt       
-# Pretrained YOLOv5 model ├── uploads/                
-# Uploaded leaf images ├── thumbnails/             
-# Bounding box thumbnails ├── templates/ │   ├── index.html         
-# Upload UI │   └── results.html       
-# Result dashboard
----
+### Application
 
-## Technologies Used
+- **Python**
+- **Flask**
+- HTML/CSS templates
+- CSV-based result logging
+- Bounding-box thumbnail generation
 
-- **Microsoft Azure**: Container Registry, Container Apps, Functions
-- **YOLOv5**: For real-time object detection
-- **Flask**: Lightweight web server
-- **OpenCV**: Image preprocessing
-- **Base64 Thumbnails**: For efficient browser rendering
-- **CSV Logging**: For tracking detection history
+### Cloud / DevOps
 
----
+- **Microsoft Azure Container Registry (ACR)**
+- **Azure Container Apps**
+- **Azure Functions**
+- **Azure Web Apps**
+- **Docker**
 
-## How It Works
+## Project Structure
 
-1. User uploads a plant leaf image via the web UI.
-2. The Flask backend invokes the AI model and generates predictions.
-3. Bounding boxes are cropped and saved as thumbnails.
-4. Predictions are logged to a CSV file.
-5. `/results` route renders all logged results in HTML.
+```text
+plant-leaf-disease-detector/
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── results.csv
+├── model/
+│   └── leaf_model.pt
+├── uploads/
+├── thumbnails/
+└── templates/
+    ├── index.html
+    └── results.html
+```
 
----
+> Model weights, uploaded images, generated thumbnails, and result logs may contain large or generated files. Check the repository contents and `.gitignore` configuration before committing new production data.
+
+## Local Execution
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/educationsha/shahleaf.git
+cd shahleaf
+```
+
+### 2. Install dependencies
+
+```bash
+python -m venv .venv
+
+# Linux/macOS
+source .venv/bin/activate
+
+# Windows
+# .venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+### 3. Run the Flask application
+
+```bash
+python app.py
+```
+
+Then open the local application at the address printed by Flask.
 
 ## Docker Deployment
 
+Build the container:
+
 ```bash
-docker build -t leaf-disease-detector .
-docker run -p 5000:5000 leaf-disease-detector
-Shahul Hameed, C.
-SITER Academy | AI Cloud Developer | Microsoft Azure | Vel Tech University, Chennai
+docker build -t plant-leaf-disease-detector .
+```
+
+Run locally:
+
+```bash
+docker run --rm -p 5000:5000 plant-leaf-disease-detector
+```
+
+The same containerization pattern can be adapted for deployment through Azure Container Registry and Azure Container Apps.
+
+## Azure Deployment Architecture
+
+```text
+Developer
+   │
+   ▼
+GitHub Repository
+   │
+   ▼
+Docker Build
+   │
+   ▼
+Azure Container Registry
+   │
+   ▼
+Azure Container Apps
+   │
+   ▼
+Flask + YOLOv5 Inference API
+   │
+   ▼
+Web Client / Image Upload
+```
+
+Azure Functions and Azure Web Apps were also explored as part of the project deployment environment.
+
+## Detection Output
+
+For each processed image, the application can produce:
+
+- Predicted disease/health class
+- Confidence score
+- Bounding-box coordinates
+- Cropped detection thumbnail
+- Image filename
+- Processing timestamp
+- CSV result record
+
+## Engineering Considerations
+
+This project is an **applied AI prototype and deployment demonstration**, not a clinical/agricultural certification system. Model performance depends on the training dataset, image quality, environmental conditions, and class distribution.
+
+For production deployment, recommended improvements include:
+
+- REST API separation from the Flask presentation layer
+- Structured database storage instead of CSV logging
+- Authentication and authorization
+- Input validation and file-size limits
+- Model versioning
+- Monitoring and observability
+- Automated CI/CD
+- Container vulnerability scanning
+- HTTPS/TLS configuration
+- Confidence calibration
+- Field-condition validation
+- Independent evaluation on geographically diverse datasets
+
+## Reproducibility Checklist
+
+- [ ] Dataset provenance documented
+- [ ] Exact YOLOv5 version documented
+- [ ] Training configuration documented
+- [ ] Model weights/version identified
+- [ ] Python dependency versions pinned
+- [ ] Docker image reproducibility verified
+- [ ] Azure deployment configuration documented
+- [ ] Test dataset and evaluation metrics published
+- [ ] API security configuration documented
+
+## Project Context
+
+The project was developed as part of an AI/cloud engineering learning and development context associated with **SITER Academy Norway** and **Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai**.
+
+## Author
+
+**Dr. Shahul Hameed C**  
+AI Researcher & Engineer | Computer Vision | UAV Intelligence | Edge AI | Autonomous Systems
+
+GitHub: https://github.com/educationsha
+
+## License and Model/Data Rights
+
+No explicit open-source license is currently declared for this repository. Verify the licensing and redistribution rights of the training dataset, model weights, and third-party software before commercial or external reuse.
