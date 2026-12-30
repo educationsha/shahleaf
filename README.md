@@ -223,14 +223,10 @@ For production deployment, recommended improvements include:
 The project was developed as part of an AI/cloud engineering learning and development context associated with **SITER Academy Norway** and **Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai**.
 
 ## Author
+
 **Dr. Shahul Hameed C**  
 AI & Autonomous System Software Lead, **EducationSha Tech Solutions**, Chennai, India  
 Ph.D. in Computer Science & Engineering
-  
-AI & Autonomous System Software Lead, **EducationSha Tech Solutions**, Chennai, India  
-Ph.D. in Computer Science & Engineering
-  
-AI Researcher & Engineer | Computer Vision | UAV Intelligence | Edge AI | Autonomous Systems
 
 GitHub: https://github.com/educationsha
 
