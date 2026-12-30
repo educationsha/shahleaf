@@ -227,6 +227,9 @@ The project was developed as part of an AI/cloud engineering learning and develo
 AI & Autonomous System Software Lead, **EducationSha Tech Solutions**, Chennai, India  
 Ph.D. in Computer Science & Engineering
   
+AI & Autonomous System Software Lead, **EducationSha Tech Solutions**, Chennai, India  
+Ph.D. in Computer Science & Engineering
+  
 AI Researcher & Engineer | Computer Vision | UAV Intelligence | Edge AI | Autonomous Systems
 
 GitHub: https://github.com/educationsha
